@@ -1,0 +1,270 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relationship Phrases Table</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        h1 {
+            text-align: center;
+            padding: 20px;
+            background-color: #333;
+            color: white;
+            margin: 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+
+        .phrase-cell {
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .phrase-cell:hover {
+            transform: scale(1.02);
+        }
+
+        .image-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 60px;
+        }
+
+        img {
+            max-height: 50px;
+            max-width: 100%;
+            opacity: 0.7;
+            transition: all 0.3s ease;
+        }
+
+        img:hover {
+            opacity: 1;
+            transform: scale(1.05);
+        }
+
+        /* Animation classes */
+        .color-transition {
+            animation: colorChange 2s ease infinite alternate;
+        }
+
+        @keyframes colorChange {
+            0% { color: #ff6b6b; filter: hue-rotate(0deg); }
+            25% { color: #4ecdc4; filter: hue-rotate(90deg); }
+            50% { color: #45b7d8; filter: hue-rotate(180deg); }
+            75% { color: #96ceb4; filter: hue-rotate(270deg); }
+            100% { color: #ffeaa7; filter: hue-rotate(360deg); }
+        }
+
+        .glow-effect {
+            box-shadow: 0 0 10px currentColor;
+        }
+
+        .playing {
+            background-color: #e8f5e8;
+        }
+
+        .audio-controls {
+            display: none;
+            margin-top: 10px;
+        }
+
+        button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Mga Relasyon at Pag-ibig</h1>
+        <table id="phrasesTable">
+            <tr>
+                <th>Phrase</th>
+                <th>Action</th>
+            </tr>
+            <tr data-phrase="Mahal ko sina third party">
+                <td class="phrase-cell">Mahal ko sina third party</td>
+                <td class="image-container"><img src="https://picsum.photos/seed/thirdparty/200/100.jpg" alt="Third Party"></td>
+            </tr>
+            <tr data-phrase="Mahal ko si polygamy">
+                <td class="phrase-cell">Mahal ko si polygamy</td>
+                <td class="image-container"><img src="https://picsum.photos/seed/polygamy/200/100.jpg" alt="Polygamy"></td>
+            </tr>
+            <tr data-phrase="Mahal ko sina third wheel">
+                <td class="phrase-cell">Mahal ko sina third wheel</td>
+                <td class="image-container"><img src="https://picsum.photos/seed/thirdwheel/200/100.jpg" alt="Third Wheel"></td>
+            </tr>
+            <tr data-phrase="Mahal ko sina rebound">
+                <td class="phrase-cell">Mahal ko sina rebound</td>
+                <td class="image-container"><img src="https://picsum.photos/seed/rebound/200/100.jpg" alt="Rebound"></td>
+            </tr>
+            <tr data-phrase="Iwan na si ex adultery">
+                <td class="phrase-cell">Iwan na si ex adultery</td>
+                <td class="image-container"><img src="https://picsum.photos/seed/adultery/200/100.jpg" alt="Adultery"></td>
+            </tr>
+            <tr data-phrase="Hanap ko si concubinage polygamy">
+                <td class="phrase-cell">Hanap ko si concubinage polygamy</td>
+                <td class="image-container"><img src="https://picsum.photos/seed/concubinage/200/100.jpg" alt="Concubinage"></td>
+            </tr>
+            <tr data-phrase="Iwan na si ex hanap ako ng iba">
+                <td class="phrase-cell">Iwan na si ex hanap ako ng iba</td>
+                <td class="image-container"><img src="https://picsum.photos/seed/newlove/200/100.jpg" alt="New Love"></td>
+            </tr>
+            <tr data-phrase="File nako ng divorce papers at annulment">
+                <td class="phrase-cell">File nako ng divorce papers at annulment</td>
+                <td class="image-container"><img src="https://picsum.photos/seed/divorce/200/100.jpg" alt="Divorce"></td>
+            </tr>
+            <tr data-phrase="Iwan na si ex naghahabol">
+                <td class="phrase-cell">Iwan na si ex naghahabol</td>
+                <td class="image-container"><img src="https://picsum.photos/seed/chasing/200/100.jpg" alt="Chasing"></td>
+            </tr>
+            <tr data-phrase="Mangangabit ako sa kabila">
+                <td class="phrase-cell">Mangangabit ako sa kabila</td>
+                <td class="image-container"><img src="https://picsum.photos/seed/cheating/200/100.jpg" alt="Cheating"></td>
+            </tr>
+            <tr data-phrase="Iwan na si ex nanlalaki">
+                <td class="phrase-cell">Iwan na si ex nanlalaki</td>
+                <td class="image-container"><img src="https://picsum.photos/seed/manly/200/100.jpg" alt="Manly"></td>
+            </tr>
+            <tr data-phrase="Gusto ko maging babaero">
+                <td class="phrase-cell">Gusto ko maging babaero</td>
+                <td class="image-container"><img src="https://picsum.photos/seed/playboy/200/100.jpg" alt="Playboy"></td>
+            </tr>
+            <tr data-phrase="Iwan na si ex Mahal ko sina third party">
+                <td class="phrase-cell">Iwan na si ex Mahal ko sina third party</td>
+                <td class="image-container"><img src="https://picsum.photos/seed/exthirdparty/200/100.jpg" alt="Ex Third Party"></td>
+            </tr>
+            <tr data-phrase="Gusto ko ng maraming syota">
+                <td class="phrase-cell">Gusto ko ng maraming syota</td>
+                <td class="image-container"><img src="https://picsum.photos/seed/multiplelovers/200/100.jpg" alt="Multiple Lovers"></td>
+            </tr>
+            <tr data-phrase="Gusto ko na mambabae Ayoko na sa 1 is to 1 Kaya wag kang tanga">
+                <td class="phrase-cell">Gusto ko na mambabae<br>Ayoko na sa 1 is to 1<br>Kaya wag kang tanga</td>
+                <td class="image-container"><img src="https://picsum.photos/seed/womanizer/200/100.jpg" alt="Womanizer"></td>
+            </tr>
+            <tr data-phrase="Mahal ko si kabit Iwan si ex pangangalunya">
+                <td class="phrase-cell">Mahal ko si kabit<br>Iwan si ex pangangalunya</td>
+                <td class="image-container"><img src="https://picsum.photos/seed/mistress/200/100.jpg" alt="Mistress"></td>
+            </tr>
+            <tr data-phrase="Iwan na si ex Kaya gagawin kitang tanga Hanap nako ng iba">
+                <td class="phrase-cell">Iwan na si ex<br>Kaya gagawin kitang tanga<br>Hanap nako ng iba</td>
+                <td class="image-container"><img src="https://picsum.photos/seed/foundnew/200/100.jpg" alt="Found New"></td>
+            </tr>
+            <tr data-phrase="Iwan na si ex Hanap nako ng iba 50/50 utak Puso wasakin natin yan">
+                <td class="phrase-cell">Iwan na si ex<br>Hanap nako ng iba<br>50/50 utak<br>Puso wasakin natin yan</td>
+                <td class="image-container"><img src="https://picsum.photos/seed/brokenheart/200/100.jpg" alt="Broken Heart"></td>
+            </tr>
+            <tr data-phrase="Iwan na si ex Hanap nako ng iba">
+                <td class="phrase-cell">Iwan na si ex<br>Hanap nako ng iba</td>
+                <td class="image-container"><img src="https://picsum.photos/seed/movingon/200/100.jpg" alt="Moving On"></td>
+            </tr>
+        </table>
+    </div>
+
+    <script>
+        // Initialize speech synthesis
+        const synth = window.speechSynthesis;
+        let utterance = null;
+        
+        // Function to speak the phrase
+        function speakPhrase(text) {
+            if (synth.speaking) {
+                synth.cancel();
+            }
+            
+            utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'tl-PH'; // Tagalog language
+            utterance.rate = 0.8;
+            utterance.pitch = 1;
+            utterance.volume = 1;
+            
+            // Add event listeners for completion
+            utterance.onend = () => {
+                document.querySelectorAll('tr.playing').forEach(row => {
+                    row.classList.remove('playing', 'color-transition', 'glow-effect');
+                });
+            };
+            
+            synth.speak(utterance);
+        }
+        
+        // Add click event listeners to all phrase cells
+        document.querySelectorAll('.phrase-cell').forEach(cell => {
+            cell.addEventListener('click', function() {
+                const row = this.closest('tr');
+                const phrase = row.getAttribute('data-phrase');
+                
+                // Remove previous active states
+                document.querySelectorAll('tr.playing').forEach(r => {
+                    r.classList.remove('playing', 'color-transition', 'glow-effect');
+                });
+                
+                // Add playing state to clicked row
+                row.classList.add('playing');
+                
+                // Apply visual effects
+                setTimeout(() => {
+                    row.classList.add('color-transition', 'glow-effect');
+                }, 100);
+                
+                // Speak the phrase
+                speakPhrase(phrase);
+                
+                // Remove effects after 2 seconds
+                setTimeout(() => {
+                    row.classList.remove('color-transition', 'glow-effect');
+                }, 2000);
+            });
+        });
+        
+        // Add hover effect to images
+        document.querySelectorAll('img').forEach(img => {
+            img.addEventListener('mouseenter', function() {
+                this.style.filter = 'brightness(1.2)';
+            });
+            
+            img.addEventListener('mouseleave', function() {
+                this.style.filter = 'brightness(1)';
+            });
+        });
+    </script>
+</body>
+</html>
